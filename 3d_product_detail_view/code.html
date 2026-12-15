@@ -1,0 +1,1413 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexora — 3D Product Detail View</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0BEFE',
+        'light-on-secondary-container': '#3D4C83',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .stage-3d { perspective: 1400px; }
+    .model-3d {
+      transform-style: preserve-3d;
+      transition: transform 250ms cubic-bezier(0.2, 0, 0, 1);
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared App Shell Header (Verbatim Parity) -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-md sm:px-gutter-xl h-16 flex items-center justify-between gap-gutter-xs sm:gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-xl">
+          <button id="mobile-nav-open" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <a href="../voice-search-home/VoiceSearchHome.html" class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">view_in_ar</span>
+            </span>
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="title-md">NEXORA</span>
+          </a>
+          <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="../voice-search-home/VoiceSearchHome.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-md transition-colors duration-state-change" data-design-text-token="label-lg">Voice Search</a>
+            <a href="../predicted-results/PredictedResults.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-md transition-colors duration-state-change" data-design-text-token="label-lg">AI Predictions</a>
+            <a href="../product-detail-3d/ProductDetail3D.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-md" data-design-text-token="label-lg">3D Studio</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+          <div class="hidden xl:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Voice AI Ready" class="inline-block w-2.5 h-2.5 rounded-full bg-success"></span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">AI READY</span>
+          </div>
+
+          <select id="region-select" aria-label="Select region and currency" class="max-w-[68px] sm:max-w-none rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface px-gutter-xs sm:px-gutter-md py-gutter-xs focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+            <option value="US">🇺🇸 USD ($)</option>
+            <option value="IN">🇮🇳 INR (₹)</option>
+            <option value="EU">🇪🇺 EUR (€)</option>
+            <option value="UK">🇬🇧 GBP (£)</option>
+            <option value="JP">🇯🇵 JPY (¥)</option>
+          </select>
+
+          <select id="lang-select" aria-label="Select language" class="max-w-[68px] sm:max-w-none rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface px-gutter-xs sm:px-gutter-md py-gutter-xs focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="ja">日本語</option>
+          </select>
+
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <a href="../cart-checkout/CartCheckout.html" aria-label="Shopping Cart with 3 items" class="relative inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm" id="cart-count">3</span>
+            </span>
+          </a>
+
+          <button id="profile-hw-btn" type="button" aria-label="Open Voice History and 3D Wishlist" class="hidden sm:inline-flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">AM</span>
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Aarav M.</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" hidden role="dialog" aria-modal="true" aria-label="Mobile Navigation" class="md:hidden fixed inset-0 z-50 bg-light-surface/80 dark:bg-dark-surface/80 backdrop-blur-sm">
+      <div class="w-72 max-w-[85vw] h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between shadow-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">NEXORA</span>
+            <button id="mobile-nav-close" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav class="flex flex-col gap-gutter-xs">
+            <a href="../voice-search-home/VoiceSearchHome.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Voice Search</a>
+            <a href="../predicted-results/PredictedResults.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">AI Predictions</a>
+            <a href="../product-detail-3d/ProductDetail3D.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary font-label text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">3D Studio</a>
+            <a href="../cart-checkout/CartCheckout.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Cart &amp; Checkout</a>
+            <button id="mobile-hw-open" type="button" class="text-left px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Voice History &amp; 3D Wishlist</button>
+          </nav>
+        </div>
+        <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Aarav M.</span>
+          <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">AI READY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Voice History & Saved 3D Wishlist Drawer -->
+    <div id="history-wishlist-drawer" hidden role="dialog" aria-modal="true" aria-label="Voice History and Saved 3D Wishlist" class="fixed inset-0 z-50 flex justify-end bg-light-surface/80 dark:bg-dark-surface/80 backdrop-blur-sm">
+      <div class="w-full max-w-md h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-l border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between shadow-lg overflow-y-auto gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Voice History &amp; 3D Wishlist</h2>
+            <button id="hw-close" type="button" aria-label="Close drawer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <section class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">RECENT VOICE QUERIES</span>
+              <button id="hw-clear-history" type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-sm">Clear</button>
+            </div>
+            <div id="hw-history-list" class="flex flex-col gap-gutter-xs"></div>
+          </section>
+
+          <section class="flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">SAVED 3D WISHLIST</span>
+            <div id="hw-wishlist" class="flex flex-col gap-gutter-sm"></div>
+          </section>
+        </div>
+
+        <a href="../cart-checkout/CartCheckout.html" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container" data-design-text-token="label-lg">Open Express Checkout</a>
+      </div>
+    </div>
+
+    <script data-stitch-original-script="4d1dd77ee72c4a3c===../../images/prod_headphones_3d.jpg|||c51f8329d7d04f3b===../../images/prod_smartwatch_3d.jpg|||4d1dd77ee72c4a3c===../../images/prod_headphones_3d.jpg|||32047a69e37d5758===../../images/prod_earbuds_3d.jpg|||9315fe611cd47d23===../../images/prod_desklamp_3d.jpg">
+      (function () {
+        var openBtn = document.getElementById('mobile-nav-open');
+        var closeBtn = document.getElementById('mobile-nav-close');
+        var drawer = document.getElementById('mobile-nav-drawer');
+        if (openBtn && drawer) openBtn.addEventListener('click', function () { drawer.hidden = false; });
+        if (closeBtn && drawer) closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+        if (drawer) drawer.addEventListener('click', function (e) { if (e.target === drawer) drawer.hidden = true; });
+
+        var hwDrawer = document.getElementById('history-wishlist-drawer');
+        var hwProfileBtn = document.getElementById('profile-hw-btn');
+        var hwMobileBtn = document.getElementById('mobile-hw-open');
+        var hwClose = document.getElementById('hw-close');
+        var hwHistoryList = document.getElementById('hw-history-list');
+        var hwWishlist = document.getElementById('hw-wishlist');
+        var hwClear = document.getElementById('hw-clear-history');
+
+        var RATES = { US: { sym: '$', rate: 1, dec: 2 }, IN: { sym: '₹', rate: 83, dec: 0 }, EU: { sym: '€', rate: 0.92, dec: 2 }, UK: { sym: '£', rate: 0.79, dec: 2 }, JP: { sym: '¥', rate: 150, dec: 0 } };
+        var DEFAULT_HISTORY = [
+          'Lightweight noise-cancelling headphones for long flights, matte black, under $350',
+          'Carbon-plated running shoes in white and cobalt, size 10, under $220',
+          'Titanium GPS smartwatch with 7-day battery and curved OLED'
+        ];
+        var DEFAULT_WISHLIST = [
+          { id: 'sony', title: 'Sony WH-1000XM5 Midnight', usd: 348, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAMBqKlrzc-f-FHctVSMjc3qLxV6A4_9EC333127-xj97seaQpMj8cwMB-Bn6HY1IXHrxqqYlP0yVpM-k8gyWeX_hQfjyJyUuoBzu26fNNE_L8Yj8cNUDSScxk3ApoG7DRZrabvNexB4w1OXbWfJHgm3I4toT3A_Cux1R63V2M4ae_H_oHZQ7fc5tTAvqyslRF8gaNsgyQuEXm_Qw6kxtXpWcb41wLG7osrayHe6V0ssOPQ_meApvWnPTvvVg', match: '99% AI Match', rating: '4.8 ★ · 6 sites' },
+          { id: 'garmin', title: 'Garmin Venu 3 Slate', usd: 349, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBoff7xmmdSydUFO8s-NStxubPpo8LITcDLmbkSfCslawbuvVpQITEL6AdGbqS9IcCIiHgq83eHDZo6-IkGClvaTA2KyY7uG-m_K6ytYJUrgWDnUme3U0MtOAaVYqIaqfXfNqq7XM5Kq30O5MY1xGTyzpaENHT3SYHytuVqd5wVrGJTaRHW752OuB_NB_EgrHX_7CGyk8riWhI3RheM5E79-A4lsftIYZkzfiDJagE2rESn-ndPQY-uQHP6Cg', match: '91% AI Match', rating: '4.8 ★ · 5 sites' }
+        ];
+
+        function resolveProductId(title) {
+          var t = String(title || '').toLowerCase();
+          if (t.indexOf('soundcore') !== -1) return 'soundcore';
+          if (t.indexOf('homepod') !== -1) return 'homepod';
+          if (t.indexOf('garmin') !== -1) return 'garmin';
+          if (t.indexOf('vaporfly') !== -1 || t.indexOf('nike') !== -1) return 'vaporfly';
+          if (t.indexOf('xiaomi') !== -1 || t.indexOf('lamp') !== -1) return 'xiaomi';
+          if (t.indexOf('aeron') !== -1 || t.indexOf('herman') !== -1) return 'aeron';
+          return 'sony';
+        }
+
+        function addWishToBag(item) {
+          var cart = [
+            { title: 'Sony WH-1000XM5 Midnight Edition', sub: 'Midnight Black · Official Store', usd: 348, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAMBqKlrzc-f-FHctVSMjc3qLxV6A4_9EC333127-xj97seaQpMj8cwMB-Bn6HY1IXHrxqqYlP0yVpM-k8gyWeX_hQfjyJyUuoBzu26fNNE_L8Yj8cNUDSScxk3ApoG7DRZrabvNexB4w1OXbWfJHgm3I4toT3A_Cux1R63V2M4ae_H_oHZQ7fc5tTAvqyslRF8gaNsgyQuEXm_Qw6kxtXpWcb41wLG7osrayHe6V0ssOPQ_meApvWnPTvvVg', match: '99% AI Match', qty: 1 },
+            { title: 'Soundcore Liberty 4 Pro', sub: 'Matte Graphite · Global Partner', usd: 129, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBauzoFBw2RlpmvCslyfV10GwYIQc2Hpjjs2b6z-mimsVa4mPHAzeEOQoKDIfNIpTGjG5NnN4eTcs9ItdPUE-UTTCPhdElQ2CGNMJwk2YV_0B3iLmyHaZAuE_GXv6UufTUH8ecu-pi3yhh1OsI-vEDGil3oI9BrZTbn4hysgdOxA1yhRsd4nmLWPvJuJWO2QRq-M1LjVCfi_Xrnle85wIctgjldOYcZaTJZB9bqMcJ5xwDxlZpJJk2NHw', match: '96% AI Match', qty: 1 },
+            { title: 'Xiaomi Smart Desk Lamp Pro', sub: 'Brushed Aluminum · USB-C', usd: 94, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB4WfxigDmS8w-eZkvDYNPjx08AyfA2KZeMqEvWmI9XK9t77l02EvvBkBe_cVvh1nMI_yPioSg-KfR7tGa4xCZi3PKd0uVVI5i2wXXqV1BabAXGAiSr2iHMKlxhv44Q6D6BC0gD7jS3VnpEpXj2aGdlk3cVRk9TvrnVDQuDkqF6U_sC9GGvAtKWtrW_e_90_DwS9wxUzm8svKWFewbbC6IorsPeCGfUqavRA2vE6D8ATggm1tunt-5tfn8', match: '96% AI Match', qty: 1 }
+          ];
+          try {
+            var sc = localStorage.getItem('nexora_cart');
+            if (sc) {
+              var parsed = JSON.parse(sc);
+              if (Array.isArray(parsed)) cart = parsed;
+            }
+          } catch (e) {}
+          var existing = cart.find(function (c) { return c.title === item.title; });
+          if (existing) {
+            existing.qty = (parseInt(existing.qty || '1', 10) || 1) + 1;
+          } else {
+            cart.unshift({ title: item.title, sub: 'Verified Genuine · Official Store', usd: item.usd, img: item.img, match: item.match || '95% AI Match', qty: 1 });
+          }
+          var totalQty = cart.reduce(function (acc, c) { return acc + (parseInt(c.qty || '1', 10) || 1); }, 0);
+          try {
+            localStorage.setItem('nexora_cart', JSON.stringify(cart));
+            localStorage.setItem('nexora_cart_count', String(totalQty));
+          } catch (e) {}
+          var badge = document.getElementById('cart-count');
+          if (badge) badge.textContent = String(totalQty);
+        }
+
+        function fmt(usd) {
+          var r = 'US';
+          try { r = localStorage.getItem('nexora_region') || 'US'; } catch (e) {}
+          var cfg = RATES[r] || RATES.US;
+          return cfg.sym + (usd * cfg.rate).toLocaleString('en-US', { minimumFractionDigits: cfg.dec, maximumFractionDigits: cfg.dec });
+        }
+
+        function renderHW() {
+          var hist = DEFAULT_HISTORY.slice();
+          var wish = DEFAULT_WISHLIST.slice();
+          try {
+            var sh = localStorage.getItem('nexora_history');
+            if (sh) hist = JSON.parse(sh);
+            var sw = localStorage.getItem('nexora_wishlist');
+            if (sw) wish = JSON.parse(sw);
+          } catch (e) {}
+
+          if (hwHistoryList) {
+            hwHistoryList.innerHTML = hist.length ? '' : '<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No recent voice queries.</p>';
+            hist.forEach(function (q) {
+              var row = document.createElement('div');
+              row.className = 'flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant';
+              row.innerHTML = '<span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface line-clamp-2 flex-1"></span><button type="button" class="shrink-0 font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Re-run</button>';
+              row.querySelector('span').textContent = '"' + q + '"';
+              row.querySelector('button').addEventListener('click', function () {
+                try { localStorage.setItem('nexora_query', q); } catch (e) {}
+                window.location.href = '../predicted-results/PredictedResults.html';
+              });
+              hwHistoryList.appendChild(row);
+            });
+          }
+
+          if (hwWishlist) {
+            var alerts = {};
+            try {
+              var sa = localStorage.getItem('nexora_price_alerts');
+              if (sa) alerts = JSON.parse(sa);
+            } catch (e) {}
+            hwWishlist.innerHTML = wish.length ? '' : '<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No saved 3D items yet.</p>';
+            wish.forEach(function (item, idx) {
+              var pid = item.id || resolveProductId(item.title);
+              var alertState = alerts[pid];
+              var alertHtml = '';
+              if (alertState && alertState.active) {
+                var targetUsd = Math.max(1, Math.round(item.usd * (1 - (alertState.drop || 0.10))));
+                alertHtml = '<span class="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-success/30 text-success font-label text-label-sm"><span class="material-symbols-outlined text-label-sm" aria-hidden="true">notifications_active</span>Alert &le; ' + fmt(targetUsd) + '</span>';
+              }
+              var card = document.createElement('div');
+              card.className = 'flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant';
+              card.innerHTML = '<img src="' + item.img + '" alt="" class="w-12 h-12 rounded object-contain bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shrink-0" /><div class="flex-1 min-w-0"><p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate"></p><p class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums"></p>' + alertHtml + '</div><button type="button" class="wish-add-bag px-gutter-xs py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">+ Bag</button><a href="../product-detail-3d/ProductDetail3D.html?product=' + pid + '" class="wish-3d-link px-gutter-xs py-gutter-xs rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface shrink-0">3D</a><button type="button" aria-label="Remove saved item" class="wish-remove text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>';
+              card.querySelectorAll('p')[0].textContent = item.title;
+              card.querySelectorAll('p')[1].textContent = fmt(item.usd) + (item.rating ? ' · ' + item.rating : '');
+              card.querySelector('.wish-3d-link').addEventListener('click', function () {
+                try { localStorage.setItem('nexora_selected_product', pid); } catch (e) {}
+              });
+              card.querySelector('.wish-add-bag').addEventListener('click', function () {
+                addWishToBag(item);
+                this.textContent = 'Added ✓';
+              });
+              card.querySelector('.wish-remove').addEventListener('click', function () {
+                wish.splice(idx, 1);
+                try { localStorage.setItem('nexora_wishlist', JSON.stringify(wish)); } catch (e) {}
+                renderHW();
+              });
+              hwWishlist.appendChild(card);
+            });
+          }
+        }
+
+        function openHW() {
+          if (drawer) drawer.hidden = true;
+          renderHW();
+          if (hwDrawer) hwDrawer.hidden = false;
+        }
+        if (hwProfileBtn) hwProfileBtn.addEventListener('click', openHW);
+        if (hwMobileBtn) hwMobileBtn.addEventListener('click', openHW);
+        if (hwClose && hwDrawer) hwClose.addEventListener('click', function () { hwDrawer.hidden = true; });
+        if (hwDrawer) hwDrawer.addEventListener('click', function (e) { if (e.target === hwDrawer) hwDrawer.hidden = true; });
+        if (hwClear) hwClear.addEventListener('click', function () {
+          try { localStorage.setItem('nexora_history', '[]'); } catch (e) {}
+          renderHW();
+        });
+      })();
+    </script>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-md sm:px-gutter-xl py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg sm:gap-gutter-xl">
+
+      <!-- Breadcrumb Back -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+        <a href="../predicted-results/PredictedResults.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Predicted Results</span>
+        </a>
+        <span id="detail-sku" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">SKU: NX-WH1000XM5-BLK</span>
+      </div>
+
+      <!-- 3D Interactive Stage + Conversion Panel -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg sm:gap-gutter-xl items-start">
+
+        <!-- Left 7 Cols: Interactive 3D Studio Viewport -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div id="studio-stage" class="stage-3d relative rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md sm:p-gutter-xl shadow-md flex flex-col items-center justify-center min-h-[360px] sm:min-h-[480px] overflow-hidden">
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-gutter-sm z-10">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">
+                <span id="detail-match" data-design-text-token="label-sm">99% AI Match</span>
+              </span>
+              <span id="angle-readout" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant" data-design-text-token="mono-sm">ANGLE: FRONT 0°</span>
+            </div>
+
+            <img id="product-3d-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAMBqKlrzc-f-FHctVSMjc3qLxV6A4_9EC333127-xj97seaQpMj8cwMB-Bn6HY1IXHrxqqYlP0yVpM-k8gyWeX_hQfjyJyUuoBzu26fNNE_L8Yj8cNUDSScxk3ApoG7DRZrabvNexB4w1OXbWfJHgm3I4toT3A_Cux1R63V2M4ae_H_oHZQ7fc5tTAvqyslRF8gaNsgyQuEXm_Qw6kxtXpWcb41wLG7osrayHe6V0ssOPQ_meApvWnPTvvVg" alt="Interactive 3D render of Sony WH-1000XM5 Midnight Edition" class="model-3d w-56 h-56 sm:w-80 sm:h-80 object-contain select-none">
+
+            <!-- 3D Camera Orbit Controls -->
+            <div class="mt-gutter-lg flex flex-wrap items-center justify-center gap-gutter-sm z-10">
+              <button type="button" data-rx="0" data-ry="0" data-scale="1" data-label="FRONT 0°" class="orbit-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">Front</button>
+              <button type="button" data-rx="6" data-ry="-22" data-scale="1.03" data-label="SIDE PROFILE -22°" class="orbit-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary" data-design-text-token="label-sm">Side Profile</button>
+              <button type="button" data-rx="18" data-ry="12" data-scale="1.05" data-label="TOP CROWN +18°" class="orbit-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary" data-design-text-token="label-sm">Top Crown</button>
+              <button type="button" data-rx="-8" data-ry="24" data-scale="1.15" data-label="ZOOM DETAIL 1.15X" class="orbit-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary" data-design-text-token="label-sm">Zoom Earcup</button>
+              <button type="button" id="auto-spin-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">360</span>
+                <span>360° Spin</span>
+              </button>
+            </div>
+
+            <!-- Studio Lighting & AR Room Preview Bar -->
+            <div class="mt-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 w-full flex flex-wrap items-center justify-between gap-gutter-xs z-10">
+              <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Studio lighting presets">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mr-1" data-design-text-token="mono-sm">LIGHT:</span>
+                <button type="button" data-light="daylight" class="light-btn px-2.5 py-0.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">Daylight</button>
+                <button type="button" data-light="warm" class="light-btn px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary" data-design-text-token="label-sm">Warm</button>
+                <button type="button" data-light="neon" class="light-btn px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary" data-design-text-token="label-sm">Midnight</button>
+              </div>
+              <button type="button" id="ar-room-toggle" aria-pressed="false" class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">view_in_ar</span>
+                <span id="ar-room-label">AR Room Preview</span>
+              </button>
+            </div>
+
+            <!-- AR Room-Scale Overlay (Hidden until toggled) -->
+            <div id="ar-scale-overlay" hidden class="pointer-events-none absolute inset-x-6 bottom-24 h-20 rounded-xl border border-dashed border-light-primary/40 dark:border-dark-primary/40 bg-light-primary/5 dark:bg-dark-primary/10 flex items-end justify-between px-gutter-md py-gutter-xs z-0">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">AR 1:1 ROOM SCALE</span>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">SURFACE LOCKED ✓</span>
+            </div>
+          </div>
+
+          <!-- AI Reasoning & Voice Q&A -->
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">auto_awesome</span>
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md" data-i18n="whyAi">Why AI predicted this for your voice query</h2>
+            </div>
+            <p id="detail-why" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Your description prioritized long-flight comfort, matte black finish, and regional budget value. Dual QN1 processors cancel low-frequency cabin hum while soft-fit leatherette reduces clamping pressure over 10+ hours.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Conversion & Seller Panel -->
+        <div class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="detail-brand" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">SONY AUDIO · VERIFIED OFFICIAL</span>
+            <h1 id="detail-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Sony WH-1000XM5 Midnight Edition</h1>
+            <button id="cross-site-rating-btn" type="button" class="inline-flex items-center gap-gutter-sm self-start rounded-full px-gutter-sm py-1 -ml-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change group" aria-haspopup="dialog" aria-controls="merchant-breakdown-modal">
+              <span id="detail-rating" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-lg">4.8 ★</span>
+              <span id="detail-reviews" class="font-body text-body-sm text-light-primary dark:text-dark-primary underline decoration-light-primary/40 dark:decoration-dark-primary/40 underline-offset-4 tabular-nums" data-design-text-token="body-sm">18,420 ratings across 6 websites</span>
+              <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary group-hover:translate-x-0.5 transition-transform" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex items-center gap-gutter-md">
+              <span id="detail-price" data-usd="348" class="price-tag font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">$348.00</span>
+              <span id="detail-strike" data-usd="399.99" class="price-tag font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-through tabular-nums" data-design-text-token="body-md">$399.99</span>
+              <span id="detail-save" class="font-label text-label-sm text-success" data-design-text-token="label-sm">Save 13%</span>
+            </div>
+            <!-- 30-Day Price Trend & Regional Savings -->
+            <div class="flex items-center justify-between gap-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-sm py-gutter-xs">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-success/30 text-success font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">trending_down</span>
+                  30-day low
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+                  <span id="detail-30d-stores">Save</span>
+                  <span id="detail-30d-save" data-usd="51.99" class="price-tag font-mono text-mono-sm text-success font-medium tabular-nums" data-design-text-token="mono-sm">$51.99</span>
+                  vs. 30d high (<span id="detail-30d-high" data-usd="399.99" class="price-tag font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">$399.99</span>)
+                </span>
+              </div>
+              <svg class="w-16 h-5 text-success shrink-0" viewBox="0 0 80 20" fill="none" aria-hidden="true">
+                <polyline points="2,4 16,6 28,3 42,9 56,11 68,14 77,17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <circle cx="77" cy="17" r="2.5" fill="currentColor"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Finish Selector -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Finish: <strong class="text-light-on-surface dark:text-dark-on-surface" id="finish-name">Midnight Black</strong></span>
+            <div id="detail-finishes" class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-finish="Midnight Black" class="finish-btn px-gutter-md py-gutter-xs rounded-full border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Midnight Black</button>
+              <button type="button" data-finish="Platinum Silver" class="finish-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Platinum Silver</button>
+              <button type="button" data-finish="Smoky Blue" class="finish-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Smoky Blue</button>
+            </div>
+          </div>
+
+          <!-- Delivery & Regional Store Comparison -->
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">local_shipping</span>
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg" data-i18n="freeDelivery">Free Express Delivery · Duties Included</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="body-sm">Official Store (Best Price)</span>
+              <span id="detail-official-price" data-usd="348" class="price-tag font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">$348.00</span>
+            </div>
+            <div class="flex items-center justify-between text-body-sm font-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-design-text-token="body-sm">Amazon / Flipkart Global</span>
+              <span id="detail-alt-price" data-usd="359" class="price-tag font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">$359.00</span>
+            </div>
+            <button id="open-merchant-breakdown" type="button" class="self-start inline-flex items-center gap-1 pt-gutter-xs font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-sm">
+              <span id="compare-stores-label">Compare all verified stores &amp; ratings</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+
+          <!-- Primary Purchase Actions -->
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- COMPONENT: button-primary -->
+            <button id="buy-now-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary font-label text-label-lg shadow-sm hover:bg-light-tertiary-container dark:hover:bg-dark-tertiary-container dark:hover:text-dark-on-tertiary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg"><span data-i18n="buyBtn">Buy Now</span> — <span id="detail-buy-price" data-usd="348" class="price-tag tabular-nums">$348.00</span></span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button id="add-cart-detail" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" data-i18n="addCart">Add to Cart</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <button id="save-wishlist-detail" type="button" data-title="Sony WH-1000XM5 Midnight" data-usd="348" data-img="../../images/prod_headphones_3d.jpg" data-match="99% AI Match" class="wishlist-toggle w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">bookmark_border</span>
+                <span class="wishlist-label truncate" data-design-text-token="label-sm">Save to 3D Wishlist</span>
+              </button>
+
+              <button id="price-alert-toggle" type="button" aria-expanded="false" aria-controls="price-alert-panel" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+                <span id="price-alert-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">notifications_none</span>
+                <span id="price-alert-label" class="truncate" data-design-text-token="label-sm">Track Price Drop</span>
+              </button>
+            </div>
+
+            <!-- Inline Price-Drop Target Bar -->
+            <div id="price-alert-panel" hidden class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-primary/30 dark:border-dark-primary/30 px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-xs flex-wrap">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                <span id="price-alert-sites">Alert across 6 sites</span> ≤
+                <span id="price-alert-target" data-usd="313" class="price-tag font-mono text-mono-sm text-light-primary dark:text-dark-primary font-medium tabular-nums" data-design-text-token="mono-sm">$313.00</span>
+              </span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-drop="0.05" class="alert-pct-btn px-2 py-0.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary">-5%</button>
+                <button type="button" data-drop="0.10" class="alert-pct-btn px-2 py-0.5 rounded-full border border-light-primary dark:border-dark-primary bg-light-primary/10 dark:bg-dark-primary/15 font-label text-label-sm text-light-primary dark:text-dark-primary">-10%</button>
+                <button type="button" data-drop="0.15" class="alert-pct-btn px-2 py-0.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary">-15%</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Specifications -->
+          <div id="detail-specs" class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md grid grid-cols-2 gap-gutter-sm">
+            <div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Weight</span>
+              <p class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">250 g</p>
+            </div>
+            <div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">ANC Battery</span>
+              <p class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">30 Hours</p>
+            </div>
+            <div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Connectivity</span>
+              <p class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">Bluetooth 5.2</p>
+            </div>
+            <div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Quick Charge</span>
+              <p class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">3 min = 3 hrs</p>
+            </div>
+          </div>
+
+          <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-sm flex items-center justify-between gap-gutter-xs">
+            <span class="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-label-sm text-success" aria-hidden="true">verified_user</span>
+              Verified 3D Spec Sheet
+            </span>
+            <button id="copy-spec-summary" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">content_copy</span>
+              <span id="copy-spec-label">Copy Spec Summary</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Shared App Shell Footer (Verbatim Parity) -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-[1360px] mx-auto px-gutter-md sm:px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">NEXORA</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Universal AI Voice &amp; 3D Commerce Engine</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-lg font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-design-text-token="body-sm">Voice Privacy</span>
+          <span data-design-text-token="body-sm">Verified Global Stores</span>
+          <span data-design-text-token="body-sm">3D AR Support</span>
+          <span data-design-text-token="body-sm">© 2026 Nexora AI</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Cross-Site Rating & Verified Merchant Breakdown Modal -->
+  <div id="merchant-breakdown-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 dark:bg-dark-surface/70 backdrop-blur-sm flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="merchant-modal-title">
+    <div class="w-full max-w-[640px] rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-lg overflow-hidden">
+      <div class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">verified</span>
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">CROSS-SITE RATING &amp; PRICE AUDIT</span>
+          </div>
+          <h2 id="merchant-modal-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Sony WH-1000XM5 Midnight Edition</h2>
+          <p id="merchant-modal-summary" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4.8 ★ weighted average · 18,420 verified ratings across 6 websites</p>
+        </div>
+        <button id="merchant-modal-close" type="button" aria-label="Close store comparison" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="merchant-modal-list" class="p-gutter-lg flex flex-col gap-gutter-sm"></div>
+      <div class="px-gutter-lg py-gutter-md bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Prices converted live to your selected region · Genuine warranty verified</span>
+        <button id="merchant-modal-done" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm" data-design-text-token="label-sm">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="4d1dd77ee72c4a3c===../../images/prod_headphones_3d.jpg|||32047a69e37d5758===../../images/prod_earbuds_3d.jpg|||872cda255e246a2b===../../images/prod_speaker_3d.jpg|||c51f8329d7d04f3b===../../images/prod_smartwatch_3d.jpg|||5c0ac52dcc47dc59===../../images/prod_sneaker_3d.jpg|||9315fe611cd47d23===../../images/prod_desklamp_3d.jpg|||45fe2970ac149da3===../../images/prod_chair_3d.jpg|||4d1dd77ee72c4a3c===../../images/prod_headphones_3d.jpg|||32047a69e37d5758===../../images/prod_earbuds_3d.jpg|||9315fe611cd47d23===../../images/prod_desklamp_3d.jpg|||4d1dd77ee72c4a3c===../../images/prod_headphones_3d.jpg|||c51f8329d7d04f3b===../../images/prod_smartwatch_3d.jpg">
+    (function () {
+      const RATES = {
+        US: { sym: '$', rate: 1, dec: 2 },
+        IN: { sym: '₹', rate: 83, dec: 0 },
+        EU: { sym: '€', rate: 0.92, dec: 2 },
+        UK: { sym: '£', rate: 0.79, dec: 2 },
+        JP: { sym: '¥', rate: 150, dec: 0 }
+      };
+      const I18N = {
+        en: { whyAi: 'Why AI predicted this for your voice query', freeDelivery: 'Free Express Delivery · Duties Included', buyBtn: 'Buy Now', addCart: 'Add to Cart' },
+        hi: { whyAi: 'AI ने आपके वॉइस प्रश्न के लिए इसे क्यों चुना', freeDelivery: 'मुफ़्त एक्सप्रेस डिलीवरी · टैक्स सहित', buyBtn: 'अभी खरीदें', addCart: 'कार्ट में जोड़ें' },
+        es: { whyAi: 'Por qué la IA predijo este producto', freeDelivery: 'Envío exprés gratis · Impuestos incluidos', buyBtn: 'Comprar ahora', addCart: 'Añadir al carrito' },
+        fr: { whyAi: 'Pourquoi l’IA a prédit ce produit', freeDelivery: 'Livraison express gratuite · Taxes incluses', buyBtn: 'Acheter', addCart: 'Ajouter au panier' },
+        ja: { whyAi: 'AIがこの商品を予測した理由', freeDelivery: 'エクスプレス配送無料・関税込', buyBtn: '今すぐ購入', addCart: 'カートに追加' }
+      };
+
+      const regionSelect = document.getElementById('region-select');
+      const langSelect = document.getElementById('lang-select');
+      const model = document.getElementById('product-3d-img');
+      const readout = document.getElementById('angle-readout');
+      const stage = document.getElementById('studio-stage');
+      const cartCountEl = document.getElementById('cart-count');
+      const addBtn = document.getElementById('add-cart-detail');
+      const buyBtn = document.getElementById('buy-now-btn');
+      const finishName = document.getElementById('finish-name');
+      const autoSpinBtn = document.getElementById('auto-spin-btn');
+      let count = 3;
+      let spinTimer = null;
+      let spinAngle = 0;
+
+      try {
+        const savedRegion = localStorage.getItem('nexora_region');
+        const savedLang = localStorage.getItem('nexora_lang');
+        const savedCart = parseInt(localStorage.getItem('nexora_cart_count') || '', 10);
+        if (savedRegion && RATES[savedRegion] && regionSelect) regionSelect.value = savedRegion;
+        if (savedLang && I18N[savedLang] && langSelect) langSelect.value = savedLang;
+        if (!isNaN(savedCart) && savedCart > 0) {
+          count = savedCart;
+          if (cartCountEl) cartCountEl.textContent = String(count);
+        }
+      } catch (e) {}
+
+      function updatePrices() {
+        const region = regionSelect ? regionSelect.value : 'US';
+        const cfg = RATES[region] || RATES.US;
+        document.querySelectorAll('.price-tag').forEach(function (el) {
+          const usd = parseFloat(el.getAttribute('data-usd') || '0');
+          el.textContent = cfg.sym + (usd * cfg.rate).toLocaleString('en-US', { minimumFractionDigits: cfg.dec, maximumFractionDigits: cfg.dec });
+        });
+      }
+
+      function updateLanguage() {
+        const lang = langSelect ? langSelect.value : 'en';
+        const dict = I18N[lang] || I18N.en;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+      }
+
+      if (regionSelect) {
+        regionSelect.addEventListener('change', function () {
+          try { localStorage.setItem('nexora_region', regionSelect.value); } catch (e) {}
+          updatePrices();
+        });
+      }
+      if (langSelect) {
+        langSelect.addEventListener('change', function () {
+          try { localStorage.setItem('nexora_lang', langSelect.value); } catch (e) {}
+          updateLanguage();
+        });
+      }
+
+      if (autoSpinBtn) {
+        autoSpinBtn.addEventListener('click', function () {
+          if (spinTimer) {
+            clearInterval(spinTimer);
+            spinTimer = null;
+            readout.textContent = 'ANGLE: PAUSED';
+          } else {
+            spinTimer = setInterval(function () {
+              spinAngle = (spinAngle + 3) % 360;
+              model.style.transform = 'rotateY(' + spinAngle + 'deg)';
+              readout.textContent = 'ORBIT: ' + spinAngle + '°';
+            }, 40);
+          }
+        });
+      }
+
+      (function setupStudioLightingAndAR() {
+        var lightBtns = document.querySelectorAll('.light-btn');
+        var arBtn = document.getElementById('ar-room-toggle');
+        var arLbl = document.getElementById('ar-room-label');
+        var arOverlay = document.getElementById('ar-scale-overlay');
+        var arActive = false;
+
+        lightBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var mode = btn.getAttribute('data-light') || 'daylight';
+            lightBtns.forEach(function (b) {
+              var on = b === btn;
+              b.className = on
+                ? 'light-btn px-2.5 py-0.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
+                : 'light-btn px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary';
+            });
+            if (model) {
+              if (mode === 'warm') {
+                model.style.filter = 'sepia(0.18) saturate(1.12) brightness(1.02)';
+              } else if (mode === 'neon') {
+                model.style.filter = 'contrast(1.08) saturate(1.15) drop-shadow(0 12px 24px rgba(0, 55, 176, 0.28))';
+              } else {
+                model.style.filter = '';
+              }
+            }
+            if (stage) {
+              stage.style.background = mode === 'warm'
+                ? 'radial-gradient(circle at 50% 40%, rgba(251, 191, 36, 0.14), transparent 70%)'
+                : mode === 'neon'
+                ? 'radial-gradient(circle at 50% 40%, rgba(37, 99, 235, 0.14), transparent 72%)'
+                : '';
+            }
+          });
+        });
+
+        if (arBtn) {
+          arBtn.addEventListener('click', function () {
+            arActive = !arActive;
+            arBtn.setAttribute('aria-pressed', arActive ? 'true' : 'false');
+            arBtn.className = arActive
+              ? 'inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change';
+            if (arLbl) arLbl.textContent = arActive ? 'AR Room Active ✓' : 'AR Room Preview';
+            if (arOverlay) arOverlay.hidden = !arActive;
+          });
+        }
+      })();
+
+      document.querySelectorAll('.orbit-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+          const rx = btn.getAttribute('data-rx') || '0';
+          const ry = btn.getAttribute('data-ry') || '0';
+          const sc = btn.getAttribute('data-scale') || '1';
+          const lbl = btn.getAttribute('data-label') || 'FRONT 0°';
+          model.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) scale(' + sc + ')';
+          readout.textContent = 'ANGLE: ' + lbl;
+          document.querySelectorAll('.orbit-btn').forEach(function (b) {
+            b.className = 'orbit-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary';
+          });
+          btn.className = 'orbit-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm';
+        });
+      });
+
+      if (stage) {
+        stage.addEventListener('mousemove', function (e) {
+          if (spinTimer) return;
+          const rect = stage.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          model.style.transform = 'rotateX(' + (-y * 14).toFixed(1) + 'deg) rotateY(' + (x * 18).toFixed(1) + 'deg)';
+        });
+      }
+
+      var CATALOG = {
+        sony: {
+          sku: 'SKU: NX-WH1000XM5-BLK',
+          match: '99% AI Match',
+          brand: 'SONY AUDIO · VERIFIED GENUINE',
+          title: 'Sony WH-1000XM5 Midnight Edition',
+          wishTitle: 'Sony WH-1000XM5 Midnight',
+          rating: '4.8 ★',
+          reviews: '18,420 ratings across 6 websites',
+          usd: 348,
+          strike: 399.99,
+          save: 'Save 13%',
+          altUsd: 359,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAMBqKlrzc-f-FHctVSMjc3qLxV6A4_9EC333127-xj97seaQpMj8cwMB-Bn6HY1IXHrxqqYlP0yVpM-k8gyWeX_hQfjyJyUuoBzu26fNNE_L8Yj8cNUDSScxk3ApoG7DRZrabvNexB4w1OXbWfJHgm3I4toT3A_Cux1R63V2M4ae_H_oHZQ7fc5tTAvqyslRF8gaNsgyQuEXm_Qw6kxtXpWcb41wLG7osrayHe6V0ssOPQ_meApvWnPTvvVg',
+          why: 'Your description prioritized long-flight comfort, matte black finish, and regional budget value. Dual QN1 processors cancel low-frequency cabin hum while soft-fit leatherette reduces clamping pressure over 10+ hours.',
+          finishes: ['Midnight Black', 'Platinum Silver', 'Smoky Blue'],
+          specs: [['Weight', '250 g'], ['ANC Battery', '30 Hours'], ['Connectivity', 'Bluetooth 5.2'], ['Quick Charge', '3 min = 3 hrs']],
+          merchants: [
+            { store: 'Sony Official Store', badge: 'Best Price · Authorized', rating: '4.9 ★', count: '4,120', usd: 348, delivery: 'Free Express · Tomorrow' },
+            { store: 'Amazon Verified', badge: 'Prime Fulfilled', rating: '4.8 ★', count: '8,940', usd: 359, delivery: 'Free 1-Day Delivery' },
+            { store: 'Best Buy', badge: 'Authorized Retailer', rating: '4.8 ★', count: '2,610', usd: 349.99, delivery: 'Free Shipping / Pickup' },
+            { store: 'B&H Photo Video', badge: 'Pro Audio Partner', rating: '4.9 ★', count: '1,180', usd: 348, delivery: 'Free Expedited' },
+            { store: 'Target', badge: 'Verified Partner', rating: '4.7 ★', count: '920', usd: 359.99, delivery: '2-Day Delivery' },
+            { store: 'Flipkart Global', badge: 'International Hub', rating: '4.7 ★', count: '650', usd: 364, delivery: 'Duties Included · 3 Days' }
+          ]
+        },
+        soundcore: {
+          sku: 'SKU: NX-LIBERTY4P-GRY',
+          match: '96% AI Match',
+          brand: 'ANKER SOUNDCORE · VERIFIED GENUINE',
+          title: 'Soundcore Liberty 4 Pro',
+          wishTitle: 'Soundcore Liberty 4 Pro',
+          rating: '4.7 ★',
+          reviews: '6,840 ratings across 5 websites',
+          usd: 129,
+          strike: 159.99,
+          save: 'Save 19%',
+          altUsd: 139,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBauzoFBw2RlpmvCslyfV10GwYIQc2Hpjjs2b6z-mimsVa4mPHAzeEOQoKDIfNIpTGjG5NnN4eTcs9ItdPUE-UTTCPhdElQ2CGNMJwk2YV_0B3iLmyHaZAuE_GXv6UufTUH8ecu-pi3yhh1OsI-vEDGil3oI9BrZTbn4hysgdOxA1yhRsd4nmLWPvJuJWO2QRq-M1LjVCfi_Xrnle85wIctgjldOYcZaTJZB9bqMcJ5xwDxlZpJJk2NHw',
+          why: 'Compact pocket ANC alternative with 40-hour case battery, adaptive cabin pressure calibration, and matte graphite finish under your budget.',
+          finishes: ['Matte Graphite', 'Pearl White', 'Cobalt Blue'],
+          specs: [['Weight', '42 g (Case)'], ['ANC Battery', '40 Hours'], ['Connectivity', 'Bluetooth 5.3'], ['Quick Charge', '5 min = 4 hrs']],
+          merchants: [
+            { store: 'Soundcore Official', badge: 'Best Price · Direct Warranty', rating: '4.8 ★', count: '1,920', usd: 129, delivery: 'Free Express · Tomorrow' },
+            { store: 'Amazon Verified', badge: 'Prime Fulfilled', rating: '4.7 ★', count: '3,110', usd: 139, delivery: 'Free 1-Day Delivery' },
+            { store: 'Best Buy', badge: 'Authorized Retailer', rating: '4.7 ★', count: '890', usd: 129.99, delivery: 'Free Shipping / Pickup' },
+            { store: 'Walmart', badge: 'Verified Partner', rating: '4.6 ★', count: '540', usd: 134, delivery: '2-Day Delivery' },
+            { store: 'AliExpress Official', badge: 'Brand Flagship', rating: '4.8 ★', count: '380', usd: 132, delivery: 'Duties Included · 4 Days' }
+          ]
+        },
+        homepod: {
+          sku: 'SKU: NX-HOMEPOD2-MID',
+          match: '93% AI Match',
+          brand: 'APPLE · VERIFIED GENUINE',
+          title: 'Apple HomePod (2nd Gen)',
+          wishTitle: 'Apple HomePod (2nd Gen)',
+          rating: '4.8 ★',
+          reviews: '11,350 ratings across 5 websites',
+          usd: 299,
+          strike: 329.00,
+          save: 'Save 9%',
+          altUsd: 315,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDe5-PqLDUFGcMD2AJrrmvtsL-GF4Qy4JP9L_mytWRRaTQXbh-NuxH9Eh6S_3f_-Q7N9C5QzaWXTwkquQOLSz7Y_aOAX-LN6h5YFFgS8TcRqYhe8IQ2YPNeoXwOhV8eWXwLtEa5RuRwV7oPg0lJHHRFvPvhr1qcV1qXrJvZjnkOwlwm59JTACU-JzI9tvZLSRMxtevk6YGeIxEU4d2XtmqihXnWD8Gif7mr7j0wCRHUYV9_IXPFykbtfQ',
+          why: 'Room-sensing spatial audio smart speaker with a custom high-excursion woofer and beamforming five-tweeter array.',
+          finishes: ['Midnight', 'White'],
+          specs: [['Weight', '2.3 kg'], ['Audio', 'Spatial Audio'], ['Connectivity', 'Wi-Fi + Thread'], ['Mic Array', '4 Far-Field Mics']],
+          merchants: [
+            { store: 'Apple Store Official', badge: 'Best Price · Direct', rating: '4.9 ★', count: '4,420', usd: 299, delivery: 'Free Express · Tomorrow' },
+            { store: 'Best Buy', badge: 'Authorized Retailer', rating: '4.8 ★', count: '3,180', usd: 299, delivery: 'Free Shipping / Pickup' },
+            { store: 'Amazon Verified', badge: 'Authorized Reseller', rating: '4.8 ★', count: '2,150', usd: 315, delivery: 'Free 2-Day Delivery' },
+            { store: 'Target', badge: 'Verified Partner', rating: '4.7 ★', count: '980', usd: 299.99, delivery: '2-Day Delivery' },
+            { store: 'B&H Photo Video', badge: 'Authorized Partner', rating: '4.9 ★', count: '620', usd: 299, delivery: 'Free Expedited' }
+          ]
+        },
+        garmin: {
+          sku: 'SKU: NX-VENU3-SLT',
+          match: '91% AI Match',
+          brand: 'GARMIN · VERIFIED GENUINE',
+          title: 'Garmin Venu 3 Slate',
+          wishTitle: 'Garmin Venu 3 Slate',
+          rating: '4.8 ★',
+          reviews: '9,120 ratings across 5 websites',
+          usd: 349,
+          strike: 449.99,
+          save: 'Save 22%',
+          altUsd: 369,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBoff7xmmdSydUFO8s-NStxubPpo8LITcDLmbkSfCslawbuvVpQITEL6AdGbqS9IcCIiHgq83eHDZo6-IkGClvaTA2KyY7uG-m_K6ytYJUrgWDnUme3U0MtOAaVYqIaqfXfNqq7XM5Kq30O5MY1xGTyzpaENHT3SYHytuVqd5wVrGJTaRHW752OuB_NB_EgrHX_7CGyk8riWhI3RheM5E79-A4lsftIYZkzfiDJagE2rESn-ndPQY-uQHP6Cg',
+          why: 'AMOLED GPS smartwatch with built-in jet-lag adviser, sleep coach, ECG sensor, and up to 14-day battery life.',
+          finishes: ['Stainless Slate', 'Whitestone', 'Pebble Grey'],
+          specs: [['Case', '45mm Steel'], ['Battery', '14 Days'], ['Navigation', 'All-Systems GPS'], ['Water Rating', '5 ATM']],
+          merchants: [
+            { store: 'Garmin Official', badge: 'Best Price · Direct Warranty', rating: '4.9 ★', count: '2,340', usd: 349, delivery: 'Free Express · Tomorrow' },
+            { store: 'Amazon Verified', badge: 'Prime Fulfilled', rating: '4.8 ★', count: '3,890', usd: 369, delivery: 'Free 1-Day Delivery' },
+            { store: 'REI Co-op', badge: 'Authorized Partner', rating: '4.9 ★', count: '1,210', usd: 349.99, delivery: 'Free Shipping / Pickup' },
+            { store: 'Best Buy', badge: 'Authorized Retailer', rating: '4.8 ★', count: '1,090', usd: 349.99, delivery: 'Free Shipping' },
+            { store: 'Target', badge: 'Verified Partner', rating: '4.7 ★', count: '590', usd: 369.99, delivery: '2-Day Delivery' }
+          ]
+        },
+        vaporfly: {
+          sku: 'SKU: NX-VAPORFLY3-WHT',
+          match: '97% AI Match',
+          brand: 'NIKE RUNNING · VERIFIED GENUINE',
+          title: 'Nike Vaporfly 3',
+          wishTitle: 'Nike Vaporfly 3',
+          rating: '4.8 ★',
+          reviews: '7,410 ratings across 5 websites',
+          usd: 219,
+          strike: 260.00,
+          save: 'Save 16%',
+          altUsd: 235,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDAHB2NAY6krXfeCjfHLIlwX0_IWlzCqUmSsMOB9ZKhkroYMEYA-1SOtkt5_HoheXiHr7-NlEEZOnK62H06Xc9lPBJE6gtrpaGZRnbK6oXwYwB7lEArWoz7vFX2rjc-7bCe2VEjnkDEf56CfIqkhlTD-WM3T9lRO6DXuH_FMPQG_XCEBWKEvWe4jFmPXLumSybbvc9h4G2jdtoIbOOqLq87ogU4AF__a5NmUk24zBREGvIg1mO8H4ao1Q',
+          why: 'Full-length carbon-fiber Flyplate with ZoomX foam midsole engineered for marathon energy return under your $220 ceiling.',
+          finishes: ['White / Cobalt', 'Volt / Black', 'Crimson / Sail'],
+          specs: [['Weight', '198 g (Men 10)'], ['Midsole', 'ZoomX Foam'], ['Plate', 'Carbon Flyplate'], ['Drop', '8 mm']],
+          merchants: [
+            { store: 'Nike Official Store', badge: 'Best Price · Member', rating: '4.9 ★', count: '3,210', usd: 219, delivery: 'Free Express · Tomorrow' },
+            { store: 'Running Warehouse', badge: 'Authorized Partner', rating: '4.8 ★', count: '1,640', usd: 224.95, delivery: 'Free 2-Day Shipping' },
+            { store: 'Dick’s Sporting Goods', badge: 'Authorized Retailer', rating: '4.7 ★', count: '1,120', usd: 235, delivery: 'Free Shipping / Pickup' },
+            { store: 'Fleet Feet', badge: 'Specialty Partner', rating: '4.9 ★', count: '890', usd: 229, delivery: 'Free Expedited' },
+            { store: 'Zappos', badge: 'Verified Partner', rating: '4.8 ★', count: '550', usd: 239.95, delivery: 'Free 1-Day Delivery' }
+          ]
+        },
+        xiaomi: {
+          sku: 'SKU: NX-MILAMPPRO-ALU',
+          match: '96% AI Match',
+          brand: 'XIAOMI ECOSYSTEM · VERIFIED GENUINE',
+          title: 'Xiaomi Smart Desk Lamp Pro',
+          wishTitle: 'Xiaomi Smart Desk Lamp Pro',
+          rating: '4.7 ★',
+          reviews: '5,280 ratings across 4 websites',
+          usd: 94,
+          strike: 119.00,
+          save: 'Save 21%',
+          altUsd: 105,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB4WfxigDmS8w-eZkvDYNPjx08AyfA2KZeMqEvWmI9XK9t77l02EvvBkBe_cVvh1nMI_yPioSg-KfR7tGa4xCZi3PKd0uVVI5i2wXXqV1BabAXGAiSr2iHMKlxhv44Q6D6BC0gD7jS3VnpEpXj2aGdlk3cVRk9TvrnVDQuDkqF6U_sC9GGvAtKWtrW_e_90_DwS9wxUzm8svKWFewbbC6IorsPeCGfUqavRA2vE6D8ATggm1tunt-5tfn8',
+          why: 'Flicker-free Ra90+ studio LED desk lamp in brushed aluminum with three-axis articulated arm and USB-C power.',
+          finishes: ['Brushed Aluminum', 'Matte White'],
+          specs: [['Luminance', '700 lm'], ['CRI Rating', 'Ra 90+'], ['Color Temp', '2500K–4800K'], ['Power', 'USB-C 12W']],
+          merchants: [
+            { store: 'Xiaomi Official Store', badge: 'Best Price · Direct', rating: '4.8 ★', count: '1,840', usd: 94, delivery: 'Free Express · Tomorrow' },
+            { store: 'Amazon Verified', badge: 'Prime Fulfilled', rating: '4.7 ★', count: '2,120', usd: 105, delivery: 'Free 1-Day Delivery' },
+            { store: 'AliExpress Official', badge: 'Brand Flagship', rating: '4.7 ★', count: '830', usd: 96, delivery: 'Duties Included · 3 Days' },
+            { store: 'B&H Photo Video', badge: 'Authorized Partner', rating: '4.8 ★', count: '490', usd: 109, delivery: 'Free Shipping' }
+          ]
+        },
+        aeron: {
+          sku: 'SKU: NX-HMAERON-GRP',
+          match: '95% AI Match',
+          brand: 'HERMAN MILLER · VERIFIED GENUINE',
+          title: 'Herman Miller Aeron',
+          wishTitle: 'Herman Miller Aeron',
+          rating: '4.9 ★',
+          reviews: '4,680 ratings across 5 websites',
+          usd: 1295,
+          strike: 1495.00,
+          save: 'Save 13%',
+          altUsd: 1345,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrC78HMvGPRitnfFOezVYmSh9k_l0ojvx08L5r1HJa3fgZjN2qaXaEn4X-TCCZdVqpXSKxchrCwxlUGi-UnSF4aJKua-ap57Yc_wPn50LUp-CIC2dkOmA7pfOLHP0lMF2xTI8SvH7ztbJOAqzq8Mhf4t3s7rRgTuMAEFlJ9ij6rV7ZF-tDhpJkauiPF0LbNncKQ7tZWYQh9zms_skOrO8GAofFb8vcMTDDBC-iO7MYvhtOE8bYONFg',
+          why: '8Z Pellicle breathable suspension mesh with PostureFit SL spinal support and 12-year manufacturer warranty.',
+          finishes: ['Graphite (Size B)', 'Carbon (Size B)', 'Mineral (Size C)'],
+          specs: [['Suspension', '8Z Pellicle'], ['Lumbar', 'PostureFit SL'], ['Warranty', '12 Years'], ['Recline', 'Harmonic 2 Tilt']],
+          merchants: [
+            { store: 'Herman Miller Official', badge: 'Best Price · 12-Yr Warranty', rating: '4.9 ★', count: '1,940', usd: 1295, delivery: 'Free White-Glove Delivery' },
+            { store: 'Design Within Reach', badge: 'Authorized Studio', rating: '4.9 ★', count: '1,120', usd: 1295, delivery: 'Free Scheduled Delivery' },
+            { store: 'Amazon Verified', badge: 'Authorized Reseller', rating: '4.8 ★', count: '860', usd: 1345, delivery: 'Free Freight Shipping' },
+            { store: 'Smart Furniture', badge: 'Authorized Dealer', rating: '4.8 ★', count: '440', usd: 1320, delivery: 'Free 3-Day Shipping' },
+            { store: 'Office Designs', badge: 'Verified Partner', rating: '4.7 ★', count: '320', usd: 1360, delivery: 'Free Shipping' }
+          ]
+        }
+      };
+
+      var selectedId = 'sony';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qProd = params.get('product');
+        if (qProd && CATALOG[qProd]) {
+          selectedId = qProd;
+          localStorage.setItem('nexora_selected_product', qProd);
+        } else {
+          var storedProd = localStorage.getItem('nexora_selected_product');
+          if (storedProd && CATALOG[storedProd]) selectedId = storedProd;
+        }
+      } catch (e) {}
+
+      var currentProduct = CATALOG[selectedId] || CATALOG.sony;
+
+      (function hydrateProduct() {
+        var setTxt = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+        var setUsd = function (id, val) { var el = document.getElementById(id); if (el) el.setAttribute('data-usd', String(val)); };
+        setTxt('detail-sku', currentProduct.sku);
+        setTxt('detail-match', currentProduct.match);
+        setTxt('detail-why', currentProduct.why);
+        setTxt('detail-brand', currentProduct.brand);
+        setTxt('detail-title', currentProduct.title);
+        setTxt('detail-rating', currentProduct.rating);
+        setTxt('detail-reviews', currentProduct.reviews);
+        setTxt('detail-save', currentProduct.save);
+        setUsd('detail-price', currentProduct.usd);
+        setUsd('detail-strike', currentProduct.strike);
+        setUsd('detail-30d-high', currentProduct.strike);
+        setUsd('detail-30d-save', Math.max(0, currentProduct.strike - currentProduct.usd).toFixed(2));
+        setUsd('detail-official-price', currentProduct.usd);
+        setUsd('detail-alt-price', currentProduct.altUsd);
+        setUsd('detail-buy-price', currentProduct.usd);
+        if (currentProduct.merchants) {
+          setTxt('detail-30d-stores', currentProduct.merchants.length + ' sites · Save');
+        }
+        var compareLabel = document.getElementById('compare-stores-label');
+        if (compareLabel && currentProduct.merchants) {
+          compareLabel.textContent = 'Compare all ' + currentProduct.merchants.length + ' verified stores & ratings';
+        }
+        if (model) {
+          model.src = currentProduct.img;
+          model.alt = 'Interactive 3D render of ' + currentProduct.title;
+        }
+        var finishesEl = document.getElementById('detail-finishes');
+        if (finishesEl && currentProduct.finishes) {
+          if (finishName) finishName.textContent = currentProduct.finishes[0];
+          finishesEl.innerHTML = currentProduct.finishes.map(function (f, i) {
+            var cls = i === 0
+              ? 'finish-btn px-gutter-md py-gutter-xs rounded-full border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface'
+              : 'finish-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-sm text-light-on-surface dark:text-dark-on-surface';
+            return '<button type="button" data-finish="' + f + '" class="' + cls + '" data-design-text-token="label-sm">' + f + '</button>';
+          }).join('');
+        }
+        var specsEl = document.getElementById('detail-specs');
+        if (specsEl && currentProduct.specs) {
+          specsEl.innerHTML = currentProduct.specs.map(function (sp) {
+            return '<div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">' + sp[0] + '</span><p class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">' + sp[1] + '</p></div>';
+          }).join('');
+        }
+        var wishBtn = document.getElementById('save-wishlist-detail');
+        if (wishBtn) {
+          wishBtn.setAttribute('data-title', currentProduct.wishTitle);
+          wishBtn.setAttribute('data-usd', String(currentProduct.usd));
+          wishBtn.setAttribute('data-img', currentProduct.img);
+          wishBtn.setAttribute('data-match', currentProduct.match);
+        }
+      })();
+
+      (function setupMerchantModal() {
+        var modal = document.getElementById('merchant-breakdown-modal');
+        var listEl = document.getElementById('merchant-modal-list');
+        var titleEl = document.getElementById('merchant-modal-title');
+        var summaryEl = document.getElementById('merchant-modal-summary');
+        var closeBtn = document.getElementById('merchant-modal-close');
+        var doneBtn = document.getElementById('merchant-modal-done');
+        var triggers = [
+          document.getElementById('cross-site-rating-btn'),
+          document.getElementById('open-merchant-breakdown')
+        ];
+
+        function renderMerchants() {
+          if (!listEl || !currentProduct || !currentProduct.merchants) return;
+          if (titleEl) titleEl.textContent = currentProduct.title;
+          if (summaryEl) summaryEl.textContent = currentProduct.rating + ' weighted average · ' + currentProduct.reviews;
+          listEl.innerHTML = currentProduct.merchants.map(function (m, idx) {
+            var isBest = idx === 0;
+            return '<div class="flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-md rounded-lg border ' + (isBest ? 'border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container-low' : 'border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest') + '">' +
+              '<div class="flex flex-col gap-0.5">' +
+                '<div class="flex items-center gap-gutter-xs">' +
+                  '<span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">' + m.store + '</span>' +
+                  '<span class="px-2 py-0.5 rounded-full text-label-sm font-label ' + (isBest ? 'bg-light-primary/10 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary' : 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant') + '">' + m.badge + '</span>' +
+                '</div>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">' + m.rating + ' (' + m.count + ' reviews) · ' + m.delivery + '</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<span class="price-tag font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-usd="' + m.usd + '">$' + m.usd.toFixed(2) + '</span>' +
+                '<button type="button" data-merchant-idx="' + idx + '" class="merchant-add-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90">+ Bag</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          updatePrices();
+          listEl.querySelectorAll('.merchant-add-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var i = parseInt(btn.getAttribute('data-merchant-idx') || '0', 10);
+              var m = currentProduct.merchants[i];
+              if (!m) return;
+              var finish = (finishName && finishName.textContent.trim()) || currentProduct.finishes[0];
+              addToCartStorage({
+                title: currentProduct.title,
+                sub: finish + ' · ' + m.store,
+                usd: m.usd,
+                img: currentProduct.img,
+                match: currentProduct.match
+              });
+              btn.textContent = 'Added ✓';
+            });
+          });
+        }
+
+        function openModal() {
+          if (!modal) return;
+          renderMerchants();
+          modal.hidden = false;
+        }
+        function closeModal() {
+          if (modal) modal.hidden = true;
+        }
+
+        triggers.forEach(function (t) {
+          if (t) t.addEventListener('click', openModal);
+        });
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (doneBtn) doneBtn.addEventListener('click', closeModal);
+        if (modal) {
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
+        });
+      })();
+
+      document.querySelectorAll('.finish-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          finishName.textContent = btn.getAttribute('data-finish') || '';
+          document.querySelectorAll('.finish-btn').forEach(function (b) {
+            b.className = 'finish-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest font-label text-label-sm text-light-on-surface dark:text-dark-on-surface';
+          });
+          btn.className = 'finish-btn px-gutter-md py-gutter-xs rounded-full border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface';
+        });
+      });
+
+      var DEFAULT_CART = [
+        { title: 'Sony WH-1000XM5 Midnight Edition', sub: 'Midnight Black · Official Store', usd: 348, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAMBqKlrzc-f-FHctVSMjc3qLxV6A4_9EC333127-xj97seaQpMj8cwMB-Bn6HY1IXHrxqqYlP0yVpM-k8gyWeX_hQfjyJyUuoBzu26fNNE_L8Yj8cNUDSScxk3ApoG7DRZrabvNexB4w1OXbWfJHgm3I4toT3A_Cux1R63V2M4ae_H_oHZQ7fc5tTAvqyslRF8gaNsgyQuEXm_Qw6kxtXpWcb41wLG7osrayHe6V0ssOPQ_meApvWnPTvvVg', match: '99% AI Match', qty: 1 },
+        { title: 'Soundcore Liberty 4 Pro', sub: 'Matte Graphite · Global Partner', usd: 129, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBauzoFBw2RlpmvCslyfV10GwYIQc2Hpjjs2b6z-mimsVa4mPHAzeEOQoKDIfNIpTGjG5NnN4eTcs9ItdPUE-UTTCPhdElQ2CGNMJwk2YV_0B3iLmyHaZAuE_GXv6UufTUH8ecu-pi3yhh1OsI-vEDGil3oI9BrZTbn4hysgdOxA1yhRsd4nmLWPvJuJWO2QRq-M1LjVCfi_Xrnle85wIctgjldOYcZaTJZB9bqMcJ5xwDxlZpJJk2NHw', match: '96% AI Match', qty: 1 },
+        { title: 'Xiaomi Smart Desk Lamp Pro', sub: 'Brushed Aluminum · USB-C', usd: 94, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB4WfxigDmS8w-eZkvDYNPjx08AyfA2KZeMqEvWmI9XK9t77l02EvvBkBe_cVvh1nMI_yPioSg-KfR7tGa4xCZi3PKd0uVVI5i2wXXqV1BabAXGAiSr2iHMKlxhv44Q6D6BC0gD7jS3VnpEpXj2aGdlk3cVRk9TvrnVDQuDkqF6U_sC9GGvAtKWtrW_e_90_DwS9wxUzm8svKWFewbbC6IorsPeCGfUqavRA2vE6D8ATggm1tunt-5tfn8', match: '96% AI Match', qty: 1 }
+      ];
+      function addToCartStorage(item) {
+        var cart = DEFAULT_CART.slice();
+        try {
+          var s = localStorage.getItem('nexora_cart');
+          if (s) {
+            var parsed = JSON.parse(s);
+            if (Array.isArray(parsed)) cart = parsed;
+          }
+        } catch (e) {}
+        var existing = cart.find(function (c) { return c.title === item.title && c.sub === item.sub; });
+        if (existing) {
+          existing.qty = (parseInt(existing.qty || '1', 10) || 1) + 1;
+        } else {
+          cart.unshift({ title: item.title, sub: item.sub, usd: item.usd, img: item.img, match: item.match, qty: 1 });
+        }
+        var totalQty = cart.reduce(function (acc, c) { return acc + (parseInt(c.qty || '1', 10) || 1); }, 0);
+        try {
+          localStorage.setItem('nexora_cart', JSON.stringify(cart));
+          localStorage.setItem('nexora_cart_count', String(totalQty));
+        } catch (e) {}
+        count = totalQty;
+        if (cartCountEl) cartCountEl.textContent = String(totalQty);
+      }
+
+      if (addBtn) {
+        addBtn.addEventListener('click', function () {
+          var finish = (finishName && finishName.textContent.trim()) || currentProduct.finishes[0];
+          addToCartStorage({
+            title: currentProduct.title,
+            sub: finish + ' · Official Store',
+            usd: currentProduct.usd,
+            img: currentProduct.img,
+            match: currentProduct.match
+          });
+          addBtn.querySelector('span').textContent = 'Added (' + finish + ') ✓';
+        });
+      }
+
+      if (buyBtn) {
+        buyBtn.addEventListener('click', function () {
+          var finish = (finishName && finishName.textContent.trim()) || currentProduct.finishes[0];
+          addToCartStorage({
+            title: currentProduct.title,
+            sub: finish + ' · Official Store',
+            usd: currentProduct.usd,
+            img: currentProduct.img,
+            match: currentProduct.match
+          });
+          window.location.href = '../cart-checkout/CartCheckout.html';
+        });
+      }
+
+      var DEFAULT_WISH = [
+        { id: 'sony', title: 'Sony WH-1000XM5 Midnight', usd: 348, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAMBqKlrzc-f-FHctVSMjc3qLxV6A4_9EC333127-xj97seaQpMj8cwMB-Bn6HY1IXHrxqqYlP0yVpM-k8gyWeX_hQfjyJyUuoBzu26fNNE_L8Yj8cNUDSScxk3ApoG7DRZrabvNexB4w1OXbWfJHgm3I4toT3A_Cux1R63V2M4ae_H_oHZQ7fc5tTAvqyslRF8gaNsgyQuEXm_Qw6kxtXpWcb41wLG7osrayHe6V0ssOPQ_meApvWnPTvvVg', match: '99% AI Match', rating: '4.8 ★ · 6 sites' },
+        { id: 'garmin', title: 'Garmin Venu 3 Slate', usd: 349, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBoff7xmmdSydUFO8s-NStxubPpo8LITcDLmbkSfCslawbuvVpQITEL6AdGbqS9IcCIiHgq83eHDZo6-IkGClvaTA2KyY7uG-m_K6ytYJUrgWDnUme3U0MtOAaVYqIaqfXfNqq7XM5Kq30O5MY1xGTyzpaENHT3SYHytuVqd5wVrGJTaRHW752OuB_NB_EgrHX_7CGyk8riWhI3RheM5E79-A4lsftIYZkzfiDJagE2rESn-ndPQY-uQHP6Cg', match: '98% AI Match', rating: '4.8 ★ · 5 sites' }
+      ];
+      function getWish() {
+        try {
+          var s = localStorage.getItem('nexora_wishlist');
+          if (s) return JSON.parse(s);
+        } catch (e) {}
+        return DEFAULT_WISH.slice();
+      }
+      function syncWishButtons() {
+        var wish = getWish();
+        document.querySelectorAll('.wishlist-toggle').forEach(function (btn) {
+          var t = btn.getAttribute('data-title');
+          var saved = wish.some(function (w) { return w.title === t; });
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var lbl = btn.querySelector('.wishlist-label');
+          if (icon) icon.textContent = saved ? 'bookmark' : 'bookmark_border';
+          if (lbl) lbl.textContent = saved ? 'Saved in 3D Wishlist ✓' : 'Save to 3D Wishlist';
+          btn.classList.toggle('border-light-primary', saved);
+          btn.classList.toggle('dark:border-dark-primary', saved);
+          btn.classList.toggle('text-light-primary', saved);
+          btn.classList.toggle('dark:text-dark-primary', saved);
+        });
+      }
+      document.querySelectorAll('.wishlist-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var wish = getWish();
+          var t = btn.getAttribute('data-title');
+          var idx = wish.findIndex(function (w) { return w.title === t; });
+          if (idx >= 0) {
+            wish.splice(idx, 1);
+          } else {
+            wish.unshift({
+              title: t,
+              usd: parseFloat(btn.getAttribute('data-usd') || '0'),
+              img: btn.getAttribute('data-img') || '',
+              match: btn.getAttribute('data-match') || '95% AI Match'
+            });
+          }
+          try { localStorage.setItem('nexora_wishlist', JSON.stringify(wish)); } catch (e) {}
+          syncWishButtons();
+        });
+      });
+      syncWishButtons();
+
+      (function setupPriceAlert() {
+        var toggleBtn = document.getElementById('price-alert-toggle');
+        var iconEl = document.getElementById('price-alert-icon');
+        var labelEl = document.getElementById('price-alert-label');
+        var panelEl = document.getElementById('price-alert-panel');
+        var sitesEl = document.getElementById('price-alert-sites');
+        var targetEl = document.getElementById('price-alert-target');
+        var pctBtns = document.querySelectorAll('.alert-pct-btn');
+
+        function getAlerts() {
+          try {
+            var s = localStorage.getItem('nexora_price_alerts');
+            if (s) return JSON.parse(s);
+          } catch (e) {}
+          return {};
+        }
+        function saveAlerts(obj) {
+          try { localStorage.setItem('nexora_price_alerts', JSON.stringify(obj)); } catch (e) {}
+        }
+
+        function syncAlertUI() {
+          var alerts = getAlerts();
+          var state = alerts[selectedId] || { active: false, drop: 0.10 };
+          var isActive = !!state.active;
+          var drop = typeof state.drop === 'number' ? state.drop : 0.10;
+          var targetUsd = Math.max(1, Math.round(currentProduct.usd * (1 - drop)));
+
+          if (toggleBtn) {
+            toggleBtn.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+            toggleBtn.classList.toggle('border-light-primary', isActive);
+            toggleBtn.classList.toggle('dark:border-dark-primary', isActive);
+            toggleBtn.classList.toggle('text-light-primary', isActive);
+            toggleBtn.classList.toggle('dark:text-dark-primary', isActive);
+          }
+          if (iconEl) iconEl.textContent = isActive ? 'notifications_active' : 'notifications_none';
+          if (labelEl) labelEl.textContent = isActive ? 'Alert Active ✓' : 'Track Price Drop';
+          if (panelEl) panelEl.hidden = !isActive;
+          if (sitesEl && currentProduct.merchants) {
+            sitesEl.textContent = 'Alert across ' + currentProduct.merchants.length + ' sites';
+          }
+          if (targetEl) targetEl.setAttribute('data-usd', String(targetUsd));
+
+          pctBtns.forEach(function (b) {
+            var bDrop = parseFloat(b.getAttribute('data-drop') || '0.10');
+            var on = Math.abs(bDrop - drop) < 0.001;
+            b.className = on
+              ? 'alert-pct-btn px-2 py-0.5 rounded-full border border-light-primary dark:border-dark-primary bg-light-primary/10 dark:bg-dark-primary/15 font-label text-label-sm text-light-primary dark:text-dark-primary'
+              : 'alert-pct-btn px-2 py-0.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-primary dark:hover:border-dark-primary';
+          });
+          updatePrices();
+        }
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            var alerts = getAlerts();
+            var cur = alerts[selectedId] || { active: false, drop: 0.10 };
+            alerts[selectedId] = { active: !cur.active, drop: cur.drop || 0.10 };
+            saveAlerts(alerts);
+            syncAlertUI();
+          });
+        }
+        pctBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var alerts = getAlerts();
+            var cur = alerts[selectedId] || { active: true, drop: 0.10 };
+            alerts[selectedId] = { active: true, drop: parseFloat(b.getAttribute('data-drop') || '0.10') };
+            saveAlerts(alerts);
+            syncAlertUI();
+          });
+        });
+
+        syncAlertUI();
+      })();
+
+      (function setupCopySpecSummary() {
+        var btn = document.getElementById('copy-spec-summary');
+        var lbl = document.getElementById('copy-spec-label');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var priceEl = document.getElementById('detail-price');
+          var priceTxt = priceEl ? priceEl.textContent.trim() : '';
+          var finish = (finishName && finishName.textContent.trim()) || (currentProduct.finishes && currentProduct.finishes[0]) || '';
+          var specsTxt = (currentProduct.specs || []).map(function (sp) { return sp[0] + ': ' + sp[1]; }).join(' · ');
+          var summary = currentProduct.title + ' (' + currentProduct.sku + ')\n' +
+            currentProduct.match + ' · ' + currentProduct.rating + ' (' + currentProduct.reviews + ')\n' +
+            '30-Day Low: ' + priceTxt + ' (' + currentProduct.save + ') · Finish: ' + finish + '\n' +
+            specsTxt;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(summary);
+            }
+          } catch (e) {}
+          if (lbl) {
+            lbl.textContent = 'Copied Spec Sheet ✓';
+            setTimeout(function () { lbl.textContent = 'Copy Spec Summary'; }, 2200);
+          }
+        });
+      })();
+
+      updatePrices();
+      updateLanguage();
+
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (themeToggle) themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Toggle dark mode');
+      }
+
+      try {
+        if (localStorage.getItem('nexora_theme') === 'dark') {
+          applyTheme(true);
+        }
+      } catch (e) {}
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          const nextDark = !document.documentElement.classList.contains('dark');
+          applyTheme(nextDark);
+          try {
+            localStorage.setItem('nexora_theme', nextDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

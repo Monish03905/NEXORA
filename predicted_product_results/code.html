@@ -179,6 +179,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div role="note" class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-gutter-xs text-center font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+    Prototype only — product details, prices, availability, AI matches, and checkout are sample UI; no order or payment is processed.
+  </div>
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Shared App Shell Header (Verbatim Parity) -->
@@ -188,16 +191,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button id="mobile-nav-open" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface shrink-0">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
           </button>
-          <a href="../voice-search-home/VoiceSearchHome.html" class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+          <a href="../voice_ai_search_home/code.html" class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
             <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm">
               <span class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">view_in_ar</span>
             </span>
             <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="title-md">NEXORA</span>
           </a>
           <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
-            <a href="../voice-search-home/VoiceSearchHome.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-md transition-colors duration-state-change" data-design-text-token="label-lg">Voice Search</a>
-            <a href="../predicted-results/PredictedResults.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-md" data-design-text-token="label-lg">AI Predictions</a>
-            <a href="../product-detail-3d/ProductDetail3D.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-md transition-colors duration-state-change" data-design-text-token="label-lg">3D Studio</a>
+            <a href="../voice_ai_search_home/code.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-md transition-colors duration-state-change" data-design-text-token="label-lg">Voice Search</a>
+            <a href="../predicted_product_results/code.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-md" data-design-text-token="label-lg">AI Predictions</a>
+            <a href="../3d_product_detail_view/code.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-md transition-colors duration-state-change" data-design-text-token="label-lg">3D Studio</a>
           </nav>
         </div>
 
@@ -227,7 +230,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="theme-icon" class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">dark_mode</span>
           </button>
 
-          <a href="../cart-checkout/CartCheckout.html" aria-label="Shopping Cart with 3 items" class="relative inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <a href="../cart_express_checkout/code.html" aria-label="Shopping Cart with 3 items" class="relative inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">shopping_bag</span>
             <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary font-label text-label-sm tabular-nums">
               <span data-design-text-token="label-sm" id="cart-count">3</span>
@@ -253,10 +256,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </div>
           <nav class="flex flex-col gap-gutter-xs">
-            <a href="../voice-search-home/VoiceSearchHome.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Voice Search</a>
-            <a href="../predicted-results/PredictedResults.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary font-label text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">AI Predictions</a>
-            <a href="../product-detail-3d/ProductDetail3D.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">3D Studio</a>
-            <a href="../cart-checkout/CartCheckout.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Cart &amp; Checkout</a>
+            <a href="../voice_ai_search_home/code.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Voice Search</a>
+            <a href="../predicted_product_results/code.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary font-label text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">AI Predictions</a>
+            <a href="../3d_product_detail_view/code.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">3D Studio</a>
+            <a href="../cart_express_checkout/code.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Cart &amp; Checkout</a>
             <button id="mobile-hw-open" type="button" class="text-left px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Voice History &amp; 3D Wishlist</button>
           </nav>
         </div>
@@ -292,7 +295,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </section>
         </div>
 
-        <a href="../cart-checkout/CartCheckout.html" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container" data-design-text-token="label-lg">Open Express Checkout</a>
+        <a href="../cart_express_checkout/code.html" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container" data-design-text-token="label-lg">Open Express Checkout</a>
       </div>
     </div>
 
@@ -386,7 +389,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               row.querySelector('span').textContent = '"' + q + '"';
               row.querySelector('button').addEventListener('click', function () {
                 try { localStorage.setItem('nexora_query', q); } catch (e) {}
-                window.location.href = '../predicted-results/PredictedResults.html';
+                window.location.href = '../predicted_product_results/code.html';
               });
               hwHistoryList.appendChild(row);
             });
@@ -409,7 +412,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               }
               var card = document.createElement('div');
               card.className = 'flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant';
-              card.innerHTML = '<img src="' + item.img + '" alt="" class="w-12 h-12 rounded object-contain bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shrink-0" /><div class="flex-1 min-w-0"><p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate"></p><p class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums"></p>' + alertHtml + '</div><button type="button" class="wish-add-bag px-gutter-xs py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">+ Bag</button><a href="../product-detail-3d/ProductDetail3D.html?product=' + pid + '" class="wish-3d-link px-gutter-xs py-gutter-xs rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface shrink-0">3D</a><button type="button" aria-label="Remove saved item" class="wish-remove text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>';
+              card.innerHTML = '<img src="' + item.img + '" alt="" class="w-12 h-12 rounded object-contain bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shrink-0" /><div class="flex-1 min-w-0"><p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate"></p><p class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums"></p>' + alertHtml + '</div><button type="button" class="wish-add-bag px-gutter-xs py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">+ Bag</button><a href="../3d_product_detail_view/code.html?product=' + pid + '" class="wish-3d-link px-gutter-xs py-gutter-xs rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface shrink-0">3D</a><button type="button" aria-label="Remove saved item" class="wish-remove text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>';
               card.querySelectorAll('p')[0].textContent = item.title;
               card.querySelectorAll('p')[1].textContent = fmt(item.usd) + (item.rating ? ' · ' + item.rating : '');
               card.querySelector('.wish-3d-link').addEventListener('click', function () {
@@ -515,7 +518,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button type="button" aria-label="Save Sony WH-1000XM5 Midnight to 3D Wishlist" data-title="Sony WH-1000XM5 Midnight" data-usd="348" data-img="../../images/prod_headphones_3d.jpg" data-match="99% AI Match" class="wishlist-toggle absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
             </button>
-            <a href="../product-detail-3d/ProductDetail3D.html?product=sony" data-product-id="sony" class="product-detail-link absolute bottom-3 right-3 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary" data-design-text-token="label-sm">
+            <a href="../3d_product_detail_view/code.html?product=sony" data-product-id="sony" class="product-detail-link absolute bottom-3 right-3 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary" data-design-text-token="label-sm">
               <span class="material-symbols-outlined text-body-md" aria-hidden="true">360</span>
               <span>3D Orbit</span>
             </a>
@@ -560,13 +563,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div class="flex flex-col gap-gutter-sm">
-              <a id="hero-buy-now" href="../cart-checkout/CartCheckout.html" data-title="Sony WH-1000XM5 Midnight Edition" data-sub="Midnight Black · Official Store" data-usd="348" data-img="../../images/prod_headphones_3d.jpg" data-match="99% AI Match" class="buy-now-link inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary font-label text-label-lg hover:bg-light-tertiary-container dark:hover:bg-dark-tertiary-container dark:hover:text-dark-on-tertiary-container transition-colors duration-state-change" data-design-text-token="label-lg">
+              <a id="hero-buy-now" href="../cart_express_checkout/code.html" data-title="Sony WH-1000XM5 Midnight Edition" data-sub="Midnight Black · Official Store" data-usd="348" data-img="../../images/prod_headphones_3d.jpg" data-match="99% AI Match" class="buy-now-link inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary font-label text-label-lg hover:bg-light-tertiary-container dark:hover:bg-dark-tertiary-container dark:hover:text-dark-on-tertiary-container transition-colors duration-state-change" data-design-text-token="label-lg">
                 <span data-i18n="buyBtn">Buy Now</span>
               </a>
               <button type="button" data-title="Sony WH-1000XM5 Midnight Edition" data-sub="Midnight Black · Official Store" data-usd="348" data-img="../../images/prod_headphones_3d.jpg" data-match="99% AI Match" class="add-to-cart inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change" data-design-text-token="label-lg">
                 <span data-i18n="addCart">Add to Cart</span>
               </button>
-              <a href="../product-detail-3d/ProductDetail3D.html?product=sony" data-product-id="sony" class="product-detail-link inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md text-light-primary dark:text-dark-primary font-label text-label-sm hover:underline" data-design-text-token="label-sm">
+              <a href="../3d_product_detail_view/code.html?product=sony" data-product-id="sony" class="product-detail-link inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md text-light-primary dark:text-dark-primary font-label text-label-sm hover:underline" data-design-text-token="label-sm">
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">view_in_ar</span>
                 <span data-i18n="inspectBtn">Inspect in 3D Studio</span>
               </a>
@@ -627,7 +630,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4.7 ★ (6,840 · 5 sites)</span>
               </div>
               <div class="grid grid-cols-2 gap-gutter-sm">
-                <a href="../product-detail-3d/ProductDetail3D.html?product=soundcore" data-product-id="soundcore" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
+                <a href="../3d_product_detail_view/code.html?product=soundcore" data-product-id="soundcore" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
                 <button type="button" data-title="Soundcore Liberty 4 Pro" data-sub="Matte Graphite · Global Partner" data-usd="129" data-img="../../images/prod_earbuds_3d.jpg" data-match="96% AI Match" class="add-to-cart inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container" data-design-text-token="label-sm" data-i18n="addCart">Add to Cart</button>
               </div>
             </footer>
@@ -657,7 +660,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4.8 ★ (11,350 · 5 sites)</span>
               </div>
               <div class="grid grid-cols-2 gap-gutter-sm">
-                <a href="../product-detail-3d/ProductDetail3D.html?product=homepod" data-product-id="homepod" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
+                <a href="../3d_product_detail_view/code.html?product=homepod" data-product-id="homepod" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
                 <button type="button" data-title="Apple HomePod (2nd Gen)" data-sub="Midnight · Official Store" data-usd="299" data-img="../../images/prod_speaker_3d.jpg" data-match="93% AI Match" class="add-to-cart inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container" data-design-text-token="label-sm" data-i18n="addCart">Add to Cart</button>
               </div>
             </footer>
@@ -687,7 +690,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4.8 ★ (9,120 · 5 sites)</span>
               </div>
               <div class="grid grid-cols-2 gap-gutter-sm">
-                <a href="../product-detail-3d/ProductDetail3D.html?product=garmin" data-product-id="garmin" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
+                <a href="../3d_product_detail_view/code.html?product=garmin" data-product-id="garmin" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
                 <button type="button" data-title="Garmin Venu 3 Slate" data-sub="Stainless Slate · GPS" data-usd="349" data-img="../../images/prod_smartwatch_3d.jpg" data-match="91% AI Match" class="add-to-cart inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container" data-design-text-token="label-sm" data-i18n="addCart">Add to Cart</button>
               </div>
             </footer>
@@ -717,7 +720,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4.8 ★ (7,410 · 5 sites)</span>
               </div>
               <div class="grid grid-cols-2 gap-gutter-sm">
-                <a href="../product-detail-3d/ProductDetail3D.html?product=vaporfly" data-product-id="vaporfly" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
+                <a href="../3d_product_detail_view/code.html?product=vaporfly" data-product-id="vaporfly" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
                 <button type="button" data-title="Nike Vaporfly 3" data-sub="White / Cobalt · Official Store" data-usd="219" data-img="../../images/prod_sneaker_3d.jpg" data-match="97% AI Match" class="add-to-cart inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container" data-design-text-token="label-sm" data-i18n="addCart">Add to Cart</button>
               </div>
             </footer>
@@ -747,7 +750,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4.7 ★ (5,280 · 4 sites)</span>
               </div>
               <div class="grid grid-cols-2 gap-gutter-sm">
-                <a href="../product-detail-3d/ProductDetail3D.html?product=xiaomi" data-product-id="xiaomi" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
+                <a href="../3d_product_detail_view/code.html?product=xiaomi" data-product-id="xiaomi" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
                 <button type="button" data-title="Xiaomi Smart Desk Lamp Pro" data-sub="Brushed Aluminum · USB-C" data-usd="94" data-img="../../images/prod_desklamp_3d.jpg" data-match="96% AI Match" class="add-to-cart inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container" data-design-text-token="label-sm" data-i18n="addCart">Add to Cart</button>
               </div>
             </footer>
@@ -777,7 +780,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4.9 ★ (4,680 · 5 sites)</span>
               </div>
               <div class="grid grid-cols-2 gap-gutter-sm">
-                <a href="../product-detail-3d/ProductDetail3D.html?product=aeron" data-product-id="aeron" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
+                <a href="../3d_product_detail_view/code.html?product=aeron" data-product-id="aeron" class="product-detail-link inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container" data-design-text-token="label-sm" data-i18n="view3d">3D View</a>
                 <button type="button" data-title="Herman Miller Aeron" data-sub="Graphite Size B · Official Store" data-usd="1295" data-img="../../images/prod_chair_3d.jpg" data-match="95% AI Match" class="add-to-cart inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container" data-design-text-token="label-sm" data-i18n="addCart">Add to Cart</button>
               </div>
             </footer>
@@ -1433,7 +1436,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             var img = c.querySelector('img').getAttribute('src') || '';
             var ratingTxt = (c.querySelector('footer span:nth-child(2)') || {}).textContent || '';
             var linkEl = c.querySelector('.product-detail-link');
-            var href = linkEl ? linkEl.getAttribute('href') : '../product-detail-3d/ProductDetail3D.html';
+            var href = linkEl ? linkEl.getAttribute('href') : '../3d_product_detail_view/code.html';
             var addEl = c.querySelector('.add-to-cart');
             var sub = addEl ? addEl.getAttribute('data-sub') : 'Official Store';
             var specs = SPECS_MAP[title] || [['Match', match], ['Warranty', 'Verified Genuine'], ['Shipping', 'Free Express']];

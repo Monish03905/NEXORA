@@ -1,32 +1,31 @@
 # NEXORA — Spatial Commerce
 
-NEXORA is a futuristic, voice-first e-commerce experience concept. It brings product discovery, AI-style product matching, 3D product presentation, and express checkout together in a polished storefront interface.
+NEXORA is an AI-native spatial commerce project. The repository currently contains four standalone HTML experience prototypes and a React + TypeScript application entry point that links to them.
 
-The project is a set of standalone HTML prototypes, with responsive layouts and interactions implemented in HTML, CSS, and JavaScript.
+## Run the application
 
-## Screens
-
-- [Voice AI Search Home](voice_ai_search_home/code.html) — Search using a typed or spoken product description and explore suggested prompts.
-- [Predicted Product Results](predicted_product_results/code.html) — Browse sample products ranked as AI matches.
-- [3D Product Detail View](3d_product_detail_view/code.html) — Review product details, inspect the 3D/AR preview concept, and add products to the cart.
-- [Cart & Express Checkout](cart_express_checkout/code.html) — Review the cart, enter delivery details, and explore the checkout flow.
-
-## Run locally
-
-No package installation or build step is required. From the project root, start a local static file server:
+Requirements: Node.js 20.19+ or 22.12+.
 
 ```bash
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open <http://localhost:8000/voice_ai_search_home/code.html> in a modern browser. Open the other screen files listed above to view them individually.
+Open the local URL printed by Vite. Existing standalone screens are also retained as multi-page build entries and can be opened directly:
 
-The pages load Tailwind CSS, Google Fonts, icons, and product imagery from external URLs, so an internet connection is needed for all visual assets to load. Voice input depends on browser support for the Web Speech API and microphone permission; typed search remains available.
+- [Voice AI Search Home](voice_ai_search_home/code.html)
+- [Predicted Product Results](predicted_product_results/code.html)
+- [3D Product Detail View](3d_product_detail_view/code.html)
+- [Cart & Express Checkout](cart_express_checkout/code.html)
+
+Run `npm run build` to type-check and create the production build in `dist/`.
+
+The prototype pages load Tailwind CSS, Google Fonts, icons, and product imagery from external URLs. Voice input requires browser support for the Web Speech API and microphone permission; typed search remains available.
 
 ## Design system
 
 The visual language and design tokens are documented in [nexora_design_system.md](nexora_design_system.md). It covers the color palette, typography, spacing, elevation, shape, motion, and voice/content conventions used across the screens.
 
-## Prototype notes
+## Product status
 
-Product listings and checkout are demo experiences; this repository does not include a commerce API, payment processing, or backend service. Some UI preferences and demo state are stored in the browser's local storage.
+The current product listings, availability, AI matches, cart totals, and checkout are demonstrations only. No commerce API, authoritative inventory, order processing, or payment integration exists yet. Do not use prototype prices or payment UI to place real orders. See [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) for target architecture and staged delivery, and [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md) for the current milestone.

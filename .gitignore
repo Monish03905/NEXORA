@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.vite/
+
+.env
+.env.*
+!.env.example
+
+*.log
+npm-debug.log*
+
+target/
+__pycache__/
+.pytest_cache/
+.venv/
+venv/

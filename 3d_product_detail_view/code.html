@@ -160,6 +160,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div role="note" class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-gutter-xs text-center font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+    Prototype only — product details, prices, availability, AI matches, and checkout are sample UI; no order or payment is processed.
+  </div>
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Shared App Shell Header (Verbatim Parity) -->
@@ -169,16 +172,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button id="mobile-nav-open" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface shrink-0">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
           </button>
-          <a href="../voice-search-home/VoiceSearchHome.html" class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+          <a href="../voice_ai_search_home/code.html" class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
             <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm">
               <span class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">view_in_ar</span>
             </span>
             <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="title-md">NEXORA</span>
           </a>
           <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
-            <a href="../voice-search-home/VoiceSearchHome.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-md transition-colors duration-state-change" data-design-text-token="label-lg">Voice Search</a>
-            <a href="../predicted-results/PredictedResults.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-md transition-colors duration-state-change" data-design-text-token="label-lg">AI Predictions</a>
-            <a href="../product-detail-3d/ProductDetail3D.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-md" data-design-text-token="label-lg">3D Studio</a>
+            <a href="../voice_ai_search_home/code.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-md transition-colors duration-state-change" data-design-text-token="label-lg">Voice Search</a>
+            <a href="../predicted_product_results/code.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-md transition-colors duration-state-change" data-design-text-token="label-lg">AI Predictions</a>
+            <a href="../3d_product_detail_view/code.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-md" data-design-text-token="label-lg">3D Studio</a>
           </nav>
         </div>
 
@@ -208,7 +211,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="theme-icon" class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">dark_mode</span>
           </button>
 
-          <a href="../cart-checkout/CartCheckout.html" aria-label="Shopping Cart with 3 items" class="relative inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <a href="../cart_express_checkout/code.html" aria-label="Shopping Cart with 3 items" class="relative inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">shopping_bag</span>
             <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary font-label text-label-sm tabular-nums">
               <span data-design-text-token="label-sm" id="cart-count">3</span>
@@ -234,10 +237,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </div>
           <nav class="flex flex-col gap-gutter-xs">
-            <a href="../voice-search-home/VoiceSearchHome.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Voice Search</a>
-            <a href="../predicted-results/PredictedResults.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">AI Predictions</a>
-            <a href="../product-detail-3d/ProductDetail3D.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary font-label text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">3D Studio</a>
-            <a href="../cart-checkout/CartCheckout.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Cart &amp; Checkout</a>
+            <a href="../voice_ai_search_home/code.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Voice Search</a>
+            <a href="../predicted_product_results/code.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">AI Predictions</a>
+            <a href="../3d_product_detail_view/code.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary font-label text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">3D Studio</a>
+            <a href="../cart_express_checkout/code.html" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Cart &amp; Checkout</a>
             <button id="mobile-hw-open" type="button" class="text-left px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-primary dark:text-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low" data-design-text-token="label-lg">Voice History &amp; 3D Wishlist</button>
           </nav>
         </div>
@@ -273,7 +276,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </section>
         </div>
 
-        <a href="../cart-checkout/CartCheckout.html" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container" data-design-text-token="label-lg">Open Express Checkout</a>
+        <a href="../cart_express_checkout/code.html" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container" data-design-text-token="label-lg">Open Express Checkout</a>
       </div>
     </div>
 
@@ -370,7 +373,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               row.querySelector('span').textContent = '"' + q + '"';
               row.querySelector('button').addEventListener('click', function () {
                 try { localStorage.setItem('nexora_query', q); } catch (e) {}
-                window.location.href = '../predicted-results/PredictedResults.html';
+                window.location.href = '../predicted_product_results/code.html';
               });
               hwHistoryList.appendChild(row);
             });
@@ -393,7 +396,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               }
               var card = document.createElement('div');
               card.className = 'flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant';
-              card.innerHTML = '<img src="' + item.img + '" alt="" class="w-12 h-12 rounded object-contain bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shrink-0" /><div class="flex-1 min-w-0"><p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate"></p><p class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums"></p>' + alertHtml + '</div><button type="button" class="wish-add-bag px-gutter-xs py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">+ Bag</button><a href="../product-detail-3d/ProductDetail3D.html?product=' + pid + '" class="wish-3d-link px-gutter-xs py-gutter-xs rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface shrink-0">3D</a><button type="button" aria-label="Remove saved item" class="wish-remove text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>';
+              card.innerHTML = '<img src="' + item.img + '" alt="" class="w-12 h-12 rounded object-contain bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shrink-0" /><div class="flex-1 min-w-0"><p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate"></p><p class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums"></p>' + alertHtml + '</div><button type="button" class="wish-add-bag px-gutter-xs py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">+ Bag</button><a href="../3d_product_detail_view/code.html?product=' + pid + '" class="wish-3d-link px-gutter-xs py-gutter-xs rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface shrink-0">3D</a><button type="button" aria-label="Remove saved item" class="wish-remove text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>';
               card.querySelectorAll('p')[0].textContent = item.title;
               card.querySelectorAll('p')[1].textContent = fmt(item.usd) + (item.rating ? ' · ' + item.rating : '');
               card.querySelector('.wish-3d-link').addEventListener('click', function () {
@@ -434,7 +437,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Breadcrumb Back -->
       <div class="flex flex-wrap items-center justify-between gap-gutter-sm sm:gap-gutter-md">
-        <a href="../predicted-results/PredictedResults.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-lg">
+        <a href="../predicted_product_results/code.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-lg">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
           <span>Back to Predicted Results</span>
         </a>
@@ -1229,7 +1232,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             img: currentProduct.img,
             match: currentProduct.match
           });
-          window.location.href = '../cart-checkout/CartCheckout.html';
+          window.location.href = '../cart_express_checkout/code.html';
         });
       }
 

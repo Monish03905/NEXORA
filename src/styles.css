@@ -19,10 +19,41 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background: #faf8ff;
+}
+
+html.dark,
+html.dark body {
+  background: #11131b;
+  color: #e2e1ed;
 }
 
 a {
   text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.stage-3d {
+  perspective: 1200px;
+}
+
+.voice-listening {
+  animation: voice-pulse 700ms ease-in-out infinite;
+}
+
+@keyframes voice-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 55, 176, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(0, 55, 176, 0.04);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

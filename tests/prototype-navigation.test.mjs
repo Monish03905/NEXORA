@@ -13,11 +13,15 @@ const screens = [
 ];
 const prototypes = screens.map((screen) => resolve(root, `.${screen}`));
 
-test("the React launcher links to every retained prototype", () => {
+test("the React routes and production build retain all original prototypes", () => {
   const app = readFileSync(resolve(root, "src/App.tsx"), "utf8");
+  const viteConfig = readFileSync(resolve(root, "vite.config.ts"), "utf8");
 
+  for (const route of ['index', 'path="predictions"', 'path="product/:productId"', 'path="cart"']) {
+    assert.ok(app.includes(route), `React routes are missing ${route}`);
+  }
   for (const screen of screens) {
-    assert.ok(app.includes(`href: "${screen}"`), `launcher is missing ${screen}`);
+    assert.ok(viteConfig.includes(screen.slice(1)), `build inputs are missing ${screen}`);
     assert.ok(existsSync(resolve(root, `.${screen}`)), `${screen} does not exist`);
   }
 });
